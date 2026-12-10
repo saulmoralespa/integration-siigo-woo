@@ -3,11 +3,11 @@ Contributors: saulmorales
 Donate link: https://saulmoralespa.com/donation
 Tags: siigo, woocommerce, facturacion, contabilidad, colombia, invoice, accounting, integration
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag:  0.3.6
+Stable tag:  0.3.7
 WC requires at least: 10.4
-WC tested up to: 10.7
+WC tested up to: 11.3
 License: GNU General Public License v3.0
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -143,6 +143,10 @@ El plugin registrará el error en los logs de WooCommerce. Puedes revisar los lo
 5. Logs y depuración
 
 == Changelog ==
+
+= 0.3.7 =
+* Agregado campo observations
+* Resuelto al obtener el valor del campo número de documento
 
 = 0.3.6 =
 * Resuelto valor subtotal en price del item

@@ -68,6 +68,9 @@ class Integration_Siigo_WC_Admin
                 ),
                 'dni_field' => array(
                     'type' => 'string'
+                ),
+                'observations' => array(
+                    'type' => 'string'
                 )
             )
         );
@@ -97,6 +100,7 @@ class Integration_Siigo_WC_Admin
                     'seller_generate_invoice' => '',
                     'send_dian' => 'no',
                     'dni_field' => '',
+                    'observations' => '',
                 ),
                 'show_in_rest' => array(
                     'schema' => $schema

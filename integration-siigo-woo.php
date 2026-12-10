@@ -2,15 +2,15 @@
 /**
  * Plugin Name: Integration Siigo Woocommerce
  * Description: Integración del sistama contable y de facturación Siigo para Woocoommerce
- * Version: 0.3.6
+ * Version: 0.3.7
  * Author: Saúl Morales Pacheco
  * Author URI: https://saulmoralespa.com
  * License: GNU General Public License v3.0
  * License URI: http://www.gnu.org/licenses/gpl-3.0.html
- * WC tested up to: 10.7
+ * WC tested up to: 11.3
  * WC requires at least: 10.4
  * Requires at least: 6.0
- * Tested up to: 6.9
+ * Tested up to: 7.2
  * Requires PHP: 8.2
  * Requires Plugins: woocommerce,departamentos-y-ciudades-de-colombia-para-woocommerce
  */
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if(!defined('INTEGRATION_SIIGO_WC_SMP_VERSION')){
-    define('INTEGRATION_SIIGO_WC_SMP_VERSION', '0.3.6');
+    define('INTEGRATION_SIIGO_WC_SMP_VERSION', '0.3.7');
 }
 
 if(!defined('INTEGRATION_SIIGO_WC_SMP_ID')){

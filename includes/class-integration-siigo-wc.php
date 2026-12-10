@@ -432,7 +432,7 @@ class Integration_Siigo_WC
                 return $payment['id'] === self::$integration_settings->payment;
             });
 
-            $dataInvoice = [
+            $data_invoice = [
                 "document" => [
                     "id" => (int)self::$integration_settings->document_type,
                 ],
@@ -457,19 +457,24 @@ class Integration_Siigo_WC
                 ]
             ];
 
+            $observations = trim((self::$integration_settings->observations ?? ''));
+            if($observations !== ''){
+                $data_invoice['observations'] = mb_substr($observations, 0, 4000);
+            }
+
             if(isset($payment['due_date']) && $payment['due_date']){
-                $dataInvoice['payments'][0]['due_date'] = wp_date('Y-m-d');
+                $data_invoice['payments'][0]['due_date'] = wp_date('Y-m-d');
             }
 
             if(!$document['automatic_number']){
-                $dataInvoice['number'] = $document['consecutive'];
+                $data_invoice['number'] = $document['consecutive'];
             }
 
             if(self::$integration_settings->debug === 'yes'){
-                integration_siigo_wc_smp()->log('Data Invoice: ' . print_r($dataInvoice, true));
+                integration_siigo_wc_smp()->log('Data Invoice: ' . print_r($data_invoice, true));
             }
 
-            $invoice = self::$siigo->createInvoice($dataInvoice);
+            $invoice = self::$siigo->createInvoice($data_invoice);
             $order->add_order_note( sprintf(__( 'Número de factura Siigo: %s.' ), $invoice['number']));
             $order->add_meta_data('_invoice_number_siigo', $invoice['number']);
             $order->save_meta_data();
@@ -790,9 +795,7 @@ class Integration_Siigo_WC
         $billing_type_document = sanitize_text_field( wp_unslash( $_POST['billing_type_document'] ) );
 
         // Get DNI field key
-        $meta_key_dni = self::$integration_settings->dni_field ?: '_billing_dni';
-        $meta_key_dni = str_replace( '_billing_', '', $meta_key_dni );
-        $billing_dni_key = 'billing_' . $meta_key_dni;
+        $billing_dni_key = self::$integration_settings->dni_field ?: 'billing_dni';
 
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
         $billing_dni = isset( $_POST[ $billing_dni_key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $billing_dni_key ] ) ) : '';

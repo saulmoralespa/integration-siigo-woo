@@ -186,5 +186,16 @@ return [
         'placeholder' => 'dni',
         'description' => __( 'El campo que hace referencia al documento del cliente' ),
         'desc_tip' => true
+    ),
+    'observations' => array(
+        'title' => __( 'Observaciones' ),
+        'type'  => 'textarea',
+        'placeholder' => '',
+        'description' => __( 'Observaciones que se incluirán en la factura. Máximo 4.000 caracteres, campo opcional.' ),
+        'desc_tip' => true,
+        'custom_attributes' => [
+            'maxlength' => '1000',
+        ],
+        'css' => 'width: 400px; height: 75px;',
     )
 ];
