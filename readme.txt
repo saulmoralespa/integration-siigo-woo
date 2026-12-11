@@ -5,7 +5,7 @@ Tags: siigo, woocommerce, facturacion, contabilidad, colombia, invoice, accounti
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag:  0.3.7
+Stable tag:  0.3.8
 WC requires at least: 10.4
 WC tested up to: 11.3
 License: GNU General Public License v3.0
@@ -143,6 +143,9 @@ El plugin registrará el error en los logs de WooCommerce. Puedes revisar los lo
 5. Logs y depuración
 
 == Changelog ==
+
+= 0.3.8 =
+* Resuelto mostrar nombres y valores de taxes
 
 = 0.3.7 =
 * Agregado campo observations

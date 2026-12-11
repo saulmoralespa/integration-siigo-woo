@@ -373,7 +373,6 @@ class Integration_Siigo_WC
 
                 $item_taxes   = $item->get_taxes();
                 $tax_rate_id  = current( array_keys($item_taxes['subtotal']) );
-                $tax_percent  = $tax_rates[$tax_rate_id] ?? 0;
                 $tax_total    = $item_taxes['total'][$tax_rate_id] ?? 0;
                 $discount = $document['discount_type'] === 'Value'
                     ? wc_format_decimal($item->get_subtotal() - $item->get_total(), 0)
@@ -386,12 +385,15 @@ class Integration_Siigo_WC
                     "price" => wc_format_decimal($item->get_subtotal() / $item->get_quantity(), 0)
                 ];
 
-                if($tax_percent && self::$integration_settings->tax){
+                if(self::$integration_settings->tax){
                     $items[count($items) - 1]['taxes'] = [
                         [
                             "id" => self::$integration_settings->tax
                         ]
                     ];
+                }
+
+                if($tax_total > 0 && self::$integration_settings->tax){
                     $items[count($items) - 1]['taxed_price']  = wc_format_decimal($item->get_total() + $tax_total, 0);
                 }
             }
